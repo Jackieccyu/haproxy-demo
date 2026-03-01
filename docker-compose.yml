@@ -1,0 +1,24 @@
+version: '3'
+
+services:
+  haproxy:
+    image: haproxy:latest
+    container_name: my-haproxy
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "80:80"
+      - "8404:8404"
+    depends_on:
+      - web1
+      - web2
+
+  web1:
+    image: hashicorp/http-echo
+    container_name: web1
+    command: ["-text", "Hello! This is Server 1", "-listen", ":8080"]
+
+  web2:
+    image: hashicorp/http-echo
+    container_name: web2
+    command: ["-text", "Hi there! This is Server 2", "-listen", ":8080"]
